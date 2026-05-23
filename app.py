@@ -5,7 +5,7 @@ import pickle
 application = Flask(__name__)
 app = application
 
-# Load trained pipeline model
+# Load trained pipeline
 model = pickle.load(open('LinearRegression.pkl', 'rb'))
 
 
@@ -32,32 +32,65 @@ def predict_datapoint():
 
     else:
 
-        # Take input directly
-        company = request.form.get('company')
-        car_model = request.form.get('car_model')
-        year = int(request.form.get('year'))
-        kms_driven = int(request.form.get('kms_driven'))
-        fuel_type = request.form.get('fuel_type')
+        try:
 
-        # Create DataFrame
-        pred_df = pd.DataFrame({
-            'company': [company],
-            'name': [car_model],
-            'year': [year],
-            'kms_driven': [kms_driven],
-            'fuel_type': [fuel_type]
-        })
+            # Take input
+            company = request.form.get('company')
+            car_model = request.form.get('car_model')
+            year = int(request.form.get('year'))
+            kms_driven = int(request.form.get('kms_driven'))
+            fuel_type = request.form.get('fuel_type')
 
-        print(pred_df)
+            # Input validation
+            if year < 2005 or year > 2025:
+                return render_template(
+                    'home.html',
+                    results="Enter year between 2005 and 2023"
+                )
 
-        # Prediction
-        predict_pipeline = PredictPipeline()
-        results = predict_pipeline.predict(pred_df)
+            if kms_driven < 0 or kms_driven > 200000:
+                return render_template(
+                    'home.html',
+                    results="Enter KM Driven between 0 and 200000"
+                )
 
-        return render_template(
-            'home.html',
-            results=round(max(0,results[0], 2))
-        )
+            # Create dataframe
+            pred_df = pd.DataFrame({
+                'company': [company],
+                'name': [car_model],
+                'year': [year],
+                'kms_driven': [kms_driven],
+                'fuel_type': [fuel_type]
+            })
+
+            print(pred_df)
+
+            # Prediction
+            predict_pipeline = PredictPipeline()
+            results = predict_pipeline.predict(pred_df)
+
+            print("Original Prediction:", results[0])
+
+            # Check negative prediction
+            if results[0] < 0:
+                print("Model predicted NEGATIVE price")
+
+            # Final safe prediction
+            final_result = max(0, round(results[0], 2))
+
+            return render_template(
+                'home.html',
+                results=final_result
+            )
+
+        except Exception as e:
+
+            print(e)
+
+            return render_template(
+                'home.html',
+                results="Something went wrong"
+            )
 
 
 if __name__ == "__main__":
