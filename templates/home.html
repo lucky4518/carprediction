@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Car Price Predictor</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+    }
+
+    .container{
+      width:900px;
+      background:white;
+      color:black;
+      border-radius:20px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .left{
+      background:linear-gradient(135deg,#2563eb,#1e40af);
+      padding:50px;
+      color:white;
+    }
+
+    .left h1{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .left p{
+      line-height:1.7;
+      color:#dbeafe;
+    }
+
+    .right{
+      padding:40px;
+    }
+
+    .right h2{
+      margin-bottom:25px;
+      color:#111827;
+    }
+
+    .form-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      border:1px solid #cbd5e1;
+      border-radius:10px;
+      outline:none;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      background:#2563eb;
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    button:hover{
+      background:#1d4ed8;
+    }
+
+    .result{
+      margin-top:25px;
+      background:#eff6ff;
+      padding:20px;
+      border-radius:12px;
+      text-align:center;
+    }
+
+    .result h3{
+      color:#1e3a8a;
+      margin-bottom:10px;
+    }
+
+    .score{
+      font-size:40px;
+      font-weight:bold;
+      color:#111827;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="left">
+    <h1>Car Price Predictor</h1>
+
+    <p>
+      Predict used car prices using Machine Learning
+      trained on the Quikr Car Dataset.
+    </p>
+  </div>
+
+  <div class="right">
+
+    <h2>Predict Car Price</h2>
+
+    <!-- IMPORTANT -->
+    <form action="/predictdata" method="POST">
+
+      <div class="form-group">
+        <label>Company</label>
+
+        <select name="company" required>
+          <option>Maruti</option>
+          <option>Hyundai</option>
+          <option>Honda</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Car Model</label>
+
+        <input 
+          type="text"
+          name="car_model"
+          placeholder="Swift Dzire"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Year</label>
+
+        <input 
+          type="number"
+          name="year"
+          placeholder="2018"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Kilometers Driven</label>
+
+        <input 
+          type="number"
+          name="kms_driven"
+          placeholder="45000"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Fuel Type</label>
+
+        <select name="fuel_type" required>
+          <option>Petrol</option>
+          <option>Diesel</option>
+          <option>CNG</option>
+        </select>
+      </div>
+
+      <button type="submit">
+        Predict
+      </button>
+
+    </form>
+
+    <!-- OUTPUT -->
+
+    {% if results %}
+
+    <div class="result">
+
+      <h3>Predicted Price</h3>
+
+      <div class="score">
+        {{ results }}
+      </div>
+
+    </div>
+
+    {% endif %}
+
+  </div>
+
+</div>
+
+</body>
+</html>
